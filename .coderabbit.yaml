@@ -1,9 +1,8 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 # CodeRabbit's settings: it reviews a pull request opened when a change is wanted reviewed, and Dependabot's
-# (docs/adr/0022). While the repository has fewer than 10 stars, CodeRabbit reviews a public repository's pull request
-# only when asked: comment `@coderabbitai review` on it. Advisory only: its review is never a required check, and
-# /code-review stays the review a structural change needs (docs/adr/0013). It reads CLAUDE.md and tests/CLAUDE.md as
-# the repository's guidelines by default.
+# (docs/adr/0022), as each is opened and on each push to it (`@coderabbitai review` asks for one again). Advisory only:
+# its review is never a required check, and /code-review stays the review a structural change needs (docs/adr/0013).
+# It reads CLAUDE.md and tests/CLAUDE.md as the repository's guidelines by default.
 language: en-US
 early_access: false
 reviews:

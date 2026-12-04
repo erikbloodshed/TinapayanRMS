@@ -9,8 +9,9 @@ through a pull request when the owner wants it reviewed; everything else 0013 de
 
 CodeRabbit is a hosted AI reviewer, installed as a GitHub App. It reviews a pull request's diff, comments on its lines,
 and answers questions asked of it there; it reviews nothing pushed straight to a branch. It reviews a pull request when
-it's opened and on each push to it, but for a public repository with fewer than 10 stars only when asked, by a comment
-of `@coderabbitai review` (its plans page, 2026-12-05). This one has none.
+it's opened and on each push to it, and again when asked by a comment of `@coderabbitai review`. Its plans page said a
+public repository with fewer than 10 stars is reviewed only when asked, but the owner's installation is on its Advanced
+plan (10 reviews an hour included) and reviewed this ADR's own pull request, #29, unasked on 2026-12-05.
 
 ADR 0013 sends every change straight to `main`, checked by the CI run its push starts, a structural one reviewed first
 by `/code-review` of the working tree. The only pull requests are Dependabot's. Installed on its own, CodeRabbit would
@@ -28,10 +29,9 @@ no secret has ever reached a commit. Its comments, and what it learns from the o
   review: a hand edit to the one, and what a change moved in the other, are what a reviewer should see. It reads
   `CLAUDE.md` and `tests/CLAUDE.md` as the repository's guidelines, with a few of their rules restated per folder.
 - **A change goes through a pull request when the owner wants it reviewed**: a branch, a pull request into `main`,
-  CodeRabbit's review (asked for with `@coderabbitai review` while the repository has fewer than 10 stars) and CI's run on
-  it, the findings fixed or answered there, then a squash merge, so `main` keeps one commit per piece of work. Every other
+  CodeRabbit's review and CI's run on it, the findings fixed or answered there, then a squash merge, so `main` keeps one commit per piece of work. Every other
   change still goes straight to `main`.
-- **Dependabot's pull requests can be reviewed too**, the same way, and are still merged each on its own once CI passes
+- **Dependabot's pull requests are reviewed too**, and still merged each on its own once CI passes
   (ADR 0013).
 - **It's advisory, never a gate.** No ruleset requires its review or its status, and `main` stays unprotected (ADR 0013).
   It doesn't take the place of `/code-review`: a structural change is still reviewed that way before it's committed, and
@@ -47,8 +47,8 @@ no secret has ever reached a commit. Its comments, and what it learns from the o
   window, so CI and the checks in the window (ADR 0006) still decide whether a change works.
 - Its review is free while the repository is public; were it made private again, CodeRabbit would need a paid plan, as
   GitHub's runners would (ADR 0013).
-- A review nobody asked for is left out silently, as ADR 0013 found of `/code-review`. While a review must be asked for,
-  a pull request with no CodeRabbit comments hasn't been reviewed: its absence isn't a clean review.
+- A review nobody asked for is left out silently, as ADR 0013 found of `/code-review`. A pull request with no CodeRabbit
+  summary hasn't been reviewed: its absence isn't a clean review ("No actionable comments" in its summary is one).
 
 ## Rejected
 
