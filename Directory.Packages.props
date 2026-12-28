@@ -75,7 +75,7 @@
          for two commits side by side (docs/adr/0008). -->
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- Renders the MAUI app's Blazor components in a test, without a web view (TinapayanRMS.Components.Tests). -->
-    <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="bunit" Version="2.16.3" />
     <!-- Property-based tests: random sequences of edits, loads and undos against a draft, shrunk to the shortest that fails
          (Presentation.Tests' *DraftTests, docs/adr/0006). -->
     <PackageVersion Include="CsCheck" Version="5.0.2" />
@@ -91,7 +91,7 @@
     <PackageVersion Include="Respawn" Version="7.0.0" />
     <!-- TUnit.Engine runs the tests, TUnit.Core has their attributes (all the shared fixtures library needs): the TUnit
          package would add its own assertions beside AwesomeAssertions. Move both together. -->
-    <PackageVersion Include="TUnit.Core" Version="1.91.0" />
-    <PackageVersion Include="TUnit.Engine" Version="1.91.0" />
+    <PackageVersion Include="TUnit.Core" Version="1.95.10" />
+    <PackageVersion Include="TUnit.Engine" Version="1.95.10" />
   </ItemGroup>
 </Project>
